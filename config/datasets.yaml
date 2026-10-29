@@ -1,0 +1,164 @@
+# Catalogo de bases (N = 10) e protocolo experimental.
+#
+# Este arquivo e o que `evoforest run --dataset <nome>` consulta para saber
+# como carregar uma base, e o que `evoforest benchmark` usa como default de
+# orcamento, sementes e metodos. Bases fora dele continuam acessiveis por
+# --openml-id ou --csv.
+#
+# As dez cobrem perfis complementares de dimensionalidade, tamanho e
+# desbalanceamento, e sao os dez blocos da comparacao pareada entre metodos.
+#
+# IDs RESOLVIDOS E VERIFICADOS contra a API do OpenML em 08/09/2026, com
+# conferencia de numero de instancias, atributos, classes e pertencimento ao
+# OpenML-CC18. Nenhum ID foi ditado de memoria.
+#
+# Reverifique a qualquer momento com:
+#   evoforest datasets --verify --markdown
+#
+# NAO altere um ID sem reverificar: o experimento so e reproduzivel por
+# terceiros porque estes numeros estao fixados e versionados.
+
+datasets:
+  # --- as tres da proposta original (Secao 5.4) ---
+  - name: breast_cancer
+    source: sklearn          # embutida no scikit-learn, nao exige rede
+    role: "validacao rapida do codigo; baixa dimensionalidade"
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 569
+      n_features: 30
+      n_classes: 2
+
+  - name: adult
+    source: openml
+    openml_id: 179           # fora do CC18: e uma das tres bases da proposta original
+    role: "atributos mistos, leve desbalanceamento"
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 48842
+      n_features: 14
+      n_classes: 2
+    max_samples: 15000       # subamostragem estratificada; reporte junto com o resultado
+
+  - name: credit-card-fraud
+    source: openml
+    openml_id: 1597          # OpenML 'creditcard' (284.807 x 30, 492 fraudes)
+    # O nome local difere do nome no OpenML ('creditcard'); por isso a base e
+    # carregada por ID. Alternativa equivalente em forma e conteudo:
+    # id 42397 ('CreditCardFraudDetection' v2). Evite o id 42175: naquela
+    # versao o alvo nao esta tipado como nominal (NumberOfClasses = 0).
+    role: "desbalanceamento severo; justifica acuracia balanceada e AUC"
+    # ARQUIVO LOCAL. O download de 150,8 MB pelo fetch_openml trunca de forma
+    # reprodutivel nesta rede, entao a base foi obtida manualmente. O arquivo e
+    # byte a byte identico ao do OpenML: md5 178bcf9bb1f31a3dfe12d0e577884add,
+    # o mesmo declarado em md5_checksum do dataset 1597. A proveniencia nao
+    # muda; apenas o meio de obtencao. Ver README, secao "Base local".
+    local_file: datasets/credit-card-fraud/creditcard-1597.arff
+    target: Class            # default_target_attribute declarado pelo OpenML
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 284807
+      n_features: 30
+      n_classes: 2
+      minority_count: 492
+    max_samples: 30000
+
+  # --- sete do OpenML-CC18, escolhidas por variedade de dimensionalidade ---
+  - name: credit-g
+    source: openml
+    openml_id: 31            # CC18
+    role: "20 atributos, binaria; mesma base usada na tese de referencia"
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 1000
+      n_features: 20
+      n_classes: 2
+
+  - name: spambase
+    source: openml
+    openml_id: 44            # CC18
+    role: "57 atributos com forte redundancia; caso favoravel a selecao"
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 4601
+      n_features: 57
+      n_classes: 2
+
+  - name: qsar-biodeg
+    source: openml
+    openml_id: 1494          # CC18
+    role: "41 atributos numericos, dominio quimico"
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 1055
+      n_features: 41
+      n_classes: 2
+
+  - name: phoneme
+    source: openml
+    openml_id: 1489          # CC18
+    role: "5 atributos; caso de CONTROLE onde a selecao nao deve ajudar"
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 5404
+      n_features: 5
+      n_classes: 2
+
+  - name: kc1
+    source: openml
+    openml_id: 1067          # CC18
+    role: "defeitos de software, desbalanceada"
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 2109
+      n_features: 21
+      n_classes: 2
+
+  - name: blood-transfusion-service-center
+    source: openml
+    openml_id: 1464          # CC18
+    role: "pequena e dificil; testa estabilidade com poucos dados"
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 748
+      n_features: 4
+      n_classes: 2
+
+  - name: climate-model-simulation-crashes
+    source: openml
+    openml_id: 40994         # CC18. ATENCAO: resolver esta base POR NOME
+    # devolve a versao 1 (id 1467), que NAO pertence ao OpenML-CC18 E traz 20
+    # colunas preditoras, incluindo 'Study' e 'Run' — identificadores de
+    # simulacao, nao variaveis fisicas. A versao do CC18 (40994) ja as remove:
+    # 18 preditores, como descreve o enunciado original da base. Fixar 40994
+    # resolve simultaneamente a proveniencia e a contaminacao por
+    # identificadores.
+    role: "18 atributos fisicos; desbalanceamento mais severo do conjunto (10.7:1)"
+    expected:                # conferido contra a API do OpenML; falha alto se divergir
+      n_samples: 540
+      n_features: 18
+      n_classes: 2
+
+# --- protocolo experimental ---
+protocol:
+  test_size: 0.2
+  cv_folds: null             # 5 folds; 3 se a base tiver >5000 amostras
+  budget: 300                # avaliacoes, igual para todos os metodos
+  alpha: 0.01                # penalizacao por variavel no fitness
+  seeds: [0, 1, 2]           # execucoes independentes por configuracao
+
+  # Experimento principal: modo CASH (o proprio otimizador escolhe o modelo)
+  mode: cash
+  optimizers:
+    - default
+    - grid_search
+    - random_search
+    - sequential_fs_hpo
+    - random_search_joint
+    - ga_pso
+
+  # Custo: 10 bases x 6 otimizadores x 3 sementes x 300 avaliacoes
+  # = 54.000 avaliacoes. Meca o tempo real com `evoforest benchmark --pilot`
+  # antes de disparar o lote completo.
+
+# Comparacao controlada, opcional: repetir com mode: random_forest / xgboost /
+# lightgbm para comparar contra Grid e Random Search modelo a modelo. O modo
+# CASH sozinho ja responde a pergunta principal.
+
+# --- estudo de sensibilidade de alpha ---
+sensitivity:
+  dataset: breast_cancer
+  alphas: [0.0, 0.01, 0.05, 0.1]
+  budget: 200
+  seeds: [0, 1, 2]
