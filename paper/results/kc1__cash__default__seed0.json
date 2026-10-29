@@ -1,0 +1,80 @@
+{
+  "dataset": {
+    "name": "kc1",
+    "source": "openml",
+    "openml_id": 1067,
+    "n_samples": 2109,
+    "n_features": 21,
+    "n_classes": 2,
+    "imbalance_ratio": 5.469
+  },
+  "model": "cash",
+  "optimizer": "default",
+  "optimizer_params": {},
+  "seed": 0,
+  "alpha": 0.01,
+  "cv_folds": 5,
+  "budget": {
+    "max_evaluations": 300,
+    "used": 1,
+    "remaining": 299,
+    "cache_hits": 0,
+    "cache_hit_rate": 0.0
+  },
+  "elapsed_seconds": 2.12,
+  "holdout": {
+    "metrics": {
+      "balanced_accuracy": 0.5825037707390648,
+      "f1_macro": 0.6033834586466165,
+      "precision_macro": 0.7500326498628705,
+      "recall_macro": 0.5825037707390648,
+      "roc_auc": 0.8360698125404008
+    },
+    "selected_model": "random_forest",
+    "best_params": {
+      "n_estimators": 175,
+      "max_depth": 16,
+      "min_samples_split": 21,
+      "min_samples_leaf": 10,
+      "max_features": 0.55,
+      "criterion": "entropy"
+    },
+    "selected_features": [
+      "loc",
+      "v(g)",
+      "ev(g)",
+      "iv(g)",
+      "n",
+      "v",
+      "l",
+      "d",
+      "i",
+      "e",
+      "b",
+      "t",
+      "lOCode",
+      "lOComment",
+      "lOBlank",
+      "locCodeAndComment",
+      "uniq_Op",
+      "uniq_Opnd",
+      "total_Op",
+      "total_Opnd",
+      "branchCount"
+    ],
+    "n_features_selected": 21,
+    "n_features_total": 21,
+    "cv_fitness": 0.5658768226146578
+  },
+  "optimizer_extra": {},
+  "history": [
+    {
+      "evaluation": 1,
+      "cv_score": 0.5758768226146578,
+      "fitness": 0.5658768226146578,
+      "n_features": 21,
+      "model": "random_forest",
+      "best_so_far": 0.5658768226146578
+    }
+  ]
+}

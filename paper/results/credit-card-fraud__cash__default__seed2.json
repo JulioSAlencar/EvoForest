@@ -1,0 +1,90 @@
+{
+  "dataset": {
+    "name": "credit-card-fraud",
+    "source": "arff_local",
+    "openml_id": 1597,
+    "n_samples": 30000,
+    "n_features": 30,
+    "n_classes": 2,
+    "imbalance_ratio": 575.923
+  },
+  "model": "cash",
+  "optimizer": "default",
+  "optimizer_params": {},
+  "optimizer_params_origin": "defaults do otimizador",
+  "seed": 2,
+  "alpha": 0.01,
+  "cv_folds": 3,
+  "budget": {
+    "max_evaluations": 300,
+    "used": 1,
+    "remaining": 299,
+    "cache_hits": 0,
+    "cache_hit_rate": 0.0
+  },
+  "elapsed_seconds": 25.26,
+  "holdout": {
+    "metrics": {
+      "balanced_accuracy": 0.9998330550918197,
+      "f1_macro": 0.9544619681537364,
+      "precision_macro": 0.9166666666666667,
+      "recall_macro": 0.9998330550918197,
+      "roc_auc": 0.9998998330550918
+    },
+    "selected_model": "random_forest",
+    "best_params": {
+      "n_estimators": 175,
+      "max_depth": 16,
+      "min_samples_split": 21,
+      "min_samples_leaf": 10,
+      "max_features": 0.55,
+      "criterion": "entropy"
+    },
+    "selected_features": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount"
+    ],
+    "n_features_selected": 30,
+    "n_features_total": 30,
+    "cv_fitness": 0.7994194602459065
+  },
+  "optimizer_extra": {},
+  "history": [
+    {
+      "evaluation": 1,
+      "cv_score": 0.8094194602459065,
+      "fitness": 0.7994194602459065,
+      "n_features": 30,
+      "model": "random_forest",
+      "best_so_far": 0.7994194602459065
+    }
+  ]
+}

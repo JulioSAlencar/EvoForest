@@ -1,0 +1,30 @@
+
+matriz    : paper/analysis/matriz_best_fitness.csv
+controle  : ga_pso
+N = 10 bases | k = 6 metodos | familia = 5 comparacoes
+CD Bonferroni-Dunn = 2.155  (q = 2.5758)
+
+ranks medios (1 = melhor):
+  ga_pso                    1.50  <- controle
+  sequential_fs_hpo         2.80
+  random_search             2.90
+  random_search_joint       3.70
+  grid_search               4.10
+  default                   6.00
+
+baseline                   p exato     piso     Holm   sig     V-D-E  n_ef   d rank   >CD
+default                    0.00195 0.00195!  0.01000   SIM    10-0-0    10     4.50   SIM
+random_search_joint        0.00195 0.00195!  0.01250   SIM    10-0-0    10     2.20   SIM
+grid_search                0.00391 0.00195   0.01667   SIM     9-1-0    10     2.60   SIM
+random_search              0.00977 0.00195   0.02500   SIM     8-2-0    10     1.40   nao
+sequential_fs_hpo          0.00977 0.00195   0.05000   SIM     8-2-0    10     1.30   nao
+
+'p exato': Wilcoxon pareado bilateral, metodo exato.
+'piso'   : menor p atingivel com n_ef pares nao nulos = 2/2^n_ef.
+'Holm'   : limiar do passo, sobre a familia de 5 comparacoes.
+'V-D-E'  : vitorias-derrotas-empates do controle.
+'>CD'    : separacao pelo Bonferroni-Dunn (ranks medios).
+Quando '>CD' e 'sig' discordam, a pareada e a mais confiavel:
+ranks medios dependem do conjunto de metodos incluido
+(Benavoli, Corani & Mangili, 2016).
+

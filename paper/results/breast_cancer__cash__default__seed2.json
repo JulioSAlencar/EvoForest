@@ -1,0 +1,89 @@
+{
+  "dataset": {
+    "name": "breast_cancer",
+    "source": "sklearn",
+    "openml_id": null,
+    "n_samples": 569,
+    "n_features": 30,
+    "n_classes": 2,
+    "imbalance_ratio": 1.684
+  },
+  "model": "cash",
+  "optimizer": "default",
+  "optimizer_params": {},
+  "seed": 2,
+  "alpha": 0.01,
+  "cv_folds": 5,
+  "budget": {
+    "max_evaluations": 300,
+    "used": 1,
+    "remaining": 299,
+    "cache_hits": 0,
+    "cache_hit_rate": 0.0
+  },
+  "elapsed_seconds": 1.42,
+  "holdout": {
+    "metrics": {
+      "balanced_accuracy": 0.9761904761904762,
+      "f1_macro": 0.9809555629802873,
+      "precision_macro": 0.9864864864864865,
+      "recall_macro": 0.9761904761904762,
+      "roc_auc": 0.9966931216931216
+    },
+    "selected_model": "random_forest",
+    "best_params": {
+      "n_estimators": 175,
+      "max_depth": 16,
+      "min_samples_split": 21,
+      "min_samples_leaf": 10,
+      "max_features": 0.55,
+      "criterion": "entropy"
+    },
+    "selected_features": [
+      "mean radius",
+      "mean texture",
+      "mean perimeter",
+      "mean area",
+      "mean smoothness",
+      "mean compactness",
+      "mean concavity",
+      "mean concave points",
+      "mean symmetry",
+      "mean fractal dimension",
+      "radius error",
+      "texture error",
+      "perimeter error",
+      "area error",
+      "smoothness error",
+      "compactness error",
+      "concavity error",
+      "concave points error",
+      "symmetry error",
+      "fractal dimension error",
+      "worst radius",
+      "worst texture",
+      "worst perimeter",
+      "worst area",
+      "worst smoothness",
+      "worst compactness",
+      "worst concavity",
+      "worst concave points",
+      "worst symmetry",
+      "worst fractal dimension"
+    ],
+    "n_features_selected": 30,
+    "n_features_total": 30,
+    "cv_fitness": 0.9295252837977296
+  },
+  "optimizer_extra": {},
+  "history": [
+    {
+      "evaluation": 1,
+      "cv_score": 0.9395252837977296,
+      "fitness": 0.9295252837977296,
+      "n_features": 30,
+      "model": "random_forest",
+      "best_so_far": 0.9295252837977296
+    }
+  ]
+}

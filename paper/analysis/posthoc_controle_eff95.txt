@@ -1,0 +1,43 @@
+
+matriz    : paper/analysis/matriz_eff95.csv
+controle  : ga_pso
+N = 10 bases | k = 6 metodos | familia = 5 comparacoes
+CD Bonferroni-Dunn = 2.155  (q = 2.5758)
+
+ranks medios (1 = melhor):
+  default                   1.80
+  random_search             2.40
+  random_search_joint       3.30
+  sequential_fs_hpo         4.20
+  ga_pso                    4.60  <- controle
+  grid_search               4.70
+
+baseline                   p exato     piso     Holm   sig     V-D-E  n_ef   d rank   >CD
+default                    0.01562 0.01562!  0.01000   nao     0-7-3     7     2.80   SIM
+random_search              0.01562 0.01562!  0.01250   nao     0-7-3     7     2.20   SIM
+random_search_joint        0.03125 0.03125!  0.01667   nao     0-6-4     6     1.30   nao
+sequential_fs_hpo          0.31250 0.00781   0.02500   nao     3-5-2     8     0.40   nao
+grid_search                0.49219 0.00195   0.05000   nao     5-5-0    10     0.10   nao
+
+======================================================================
+ATENCAO: o p esta no piso do teste (marca '!') e ainda assim nao
+passa em Holm nestas comparacoes:
+  - ga_pso vs default
+  - ga_pso vs random_search
+  - ga_pso vs random_search_joint
+Sao varridas perfeitas: o sinal e unanime entre as bases nao
+empatadas, e mesmo assim nenhum p menor era atingivel. Aqui
+'nao significativo' NAO afirma equivalencia -- afirma que o
+teste ficou sem resolucao, por empates ou por N pequeno.
+Reportar essas linhas como ausencia de diferenca seria erro.
+======================================================================
+
+'p exato': Wilcoxon pareado bilateral, metodo exato.
+'piso'   : menor p atingivel com n_ef pares nao nulos = 2/2^n_ef.
+'Holm'   : limiar do passo, sobre a familia de 5 comparacoes.
+'V-D-E'  : vitorias-derrotas-empates do controle.
+'>CD'    : separacao pelo Bonferroni-Dunn (ranks medios).
+Quando '>CD' e 'sig' discordam, a pareada e a mais confiavel:
+ranks medios dependem do conjunto de metodos incluido
+(Benavoli, Corani & Mangili, 2016).
+

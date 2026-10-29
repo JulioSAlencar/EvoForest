@@ -1,0 +1,2266 @@
+{
+  "dataset": {
+    "name": "credit-g",
+    "source": "openml",
+    "openml_id": 31,
+    "n_samples": 1000,
+    "n_features": 20,
+    "n_classes": 2,
+    "imbalance_ratio": 2.333
+  },
+  "model": "cash",
+  "optimizer": "ga_pso",
+  "optimizer_params": {
+    "n_cycles": 4,
+    "ga_population": 14,
+    "ga_generations": 3,
+    "pso_particles": 8,
+    "pso_iterations": 4
+  },
+  "seed": 2,
+  "alpha": 0.01,
+  "cv_folds": 5,
+  "budget": {
+    "max_evaluations": 300,
+    "used": 268,
+    "remaining": 32,
+    "cache_hits": 29,
+    "cache_hit_rate": 0.0976
+  },
+  "elapsed_seconds": 85.59,
+  "holdout": {
+    "metrics": {
+      "balanced_accuracy": 0.6452380952380953,
+      "f1_macro": 0.647887323943662,
+      "precision_macro": 0.6512896825396826,
+      "recall_macro": 0.6452380952380953,
+      "roc_auc": 0.7004761904761905
+    },
+    "selected_model": "lightgbm",
+    "best_params": {
+      "n_estimators": 197,
+      "num_leaves": 33,
+      "learning_rate": 0.27510401081409747,
+      "subsample": 0.7577977432817992,
+      "colsample_bytree": 0.6360397421334323,
+      "reg_lambda": 3.5557154211068434,
+      "min_child_samples": 72
+    },
+    "selected_features": [
+      "checking_status",
+      "duration",
+      "purpose",
+      "credit_amount",
+      "employment",
+      "installment_commitment",
+      "property_magnitude",
+      "housing",
+      "job",
+      "num_dependents",
+      "own_telephone"
+    ],
+    "n_features_selected": 11,
+    "n_features_total": 20,
+    "cv_fitness": 0.707595238095238
+  },
+  "optimizer_extra": {
+    "cycles": [
+      {
+        "cycle": 0,
+        "evaluations": 68,
+        "fitness_after_ga": 0.6713809523809524,
+        "fitness_after_pso": 0.6975714285714285,
+        "n_features": 12,
+        "model": "lightgbm"
+      },
+      {
+        "cycle": 1,
+        "evaluations": 135,
+        "fitness_after_ga": 0.706595238095238,
+        "fitness_after_pso": 0.706595238095238,
+        "n_features": 13,
+        "model": "lightgbm"
+      },
+      {
+        "cycle": 2,
+        "evaluations": 203,
+        "fitness_after_ga": 0.707095238095238,
+        "fitness_after_pso": 0.707095238095238,
+        "n_features": 12,
+        "model": "lightgbm"
+      },
+      {
+        "cycle": 3,
+        "evaluations": 268,
+        "fitness_after_ga": 0.707595238095238,
+        "fitness_after_pso": 0.707595238095238,
+        "n_features": 11,
+        "model": "lightgbm"
+      }
+    ],
+    "cycles_completed": 4,
+    "config": {
+      "n_cycles": 4,
+      "ga_population": 14,
+      "ga_generations": 3,
+      "pso_particles": 8,
+      "pso_iterations": 4,
+      "crossover_rate": 0.9,
+      "mutation_rate": 0.05,
+      "model_mutation_rate": 0.15,
+      "tournament_size": 3,
+      "pso_w": 0.7,
+      "pso_c1": 1.5,
+      "pso_c2": 1.5,
+      "nominal_cost": 297,
+      "budget": 300
+    },
+    "selected_model": "lightgbm"
+  },
+  "history": [
+    {
+      "evaluation": 1,
+      "cv_score": 0.6776785714285716,
+      "fitness": 0.6676785714285716,
+      "n_features": 20,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 2,
+      "cv_score": 0.6553571428571429,
+      "fitness": 0.6498571428571429,
+      "n_features": 11,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 3,
+      "cv_score": 0.5494047619047618,
+      "fitness": 0.5459047619047619,
+      "n_features": 7,
+      "model": "xgboost",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 4,
+      "cv_score": 0.5842261904761905,
+      "fitness": 0.5792261904761905,
+      "n_features": 10,
+      "model": "xgboost",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 5,
+      "cv_score": 0.5866071428571429,
+      "fitness": 0.5826071428571429,
+      "n_features": 8,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 6,
+      "cv_score": 0.5380952380952382,
+      "fitness": 0.5305952380952382,
+      "n_features": 15,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 7,
+      "cv_score": 0.6351190476190476,
+      "fitness": 0.6306190476190476,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 8,
+      "cv_score": 0.6526785714285716,
+      "fitness": 0.6486785714285715,
+      "n_features": 8,
+      "model": "lightgbm",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 9,
+      "cv_score": 0.6598214285714284,
+      "fitness": 0.6543214285714285,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 10,
+      "cv_score": 0.5309523809523811,
+      "fitness": 0.5269523809523811,
+      "n_features": 8,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 11,
+      "cv_score": 0.5092261904761906,
+      "fitness": 0.5037261904761906,
+      "n_features": 11,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 12,
+      "cv_score": 0.6455357142857142,
+      "fitness": 0.6410357142857143,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 13,
+      "cv_score": 0.5866071428571429,
+      "fitness": 0.5801071428571429,
+      "n_features": 13,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 14,
+      "cv_score": 0.6407738095238095,
+      "fitness": 0.6327738095238095,
+      "n_features": 16,
+      "model": "lightgbm",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 15,
+      "cv_score": 0.5907738095238095,
+      "fitness": 0.5857738095238095,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 16,
+      "cv_score": 0.5747023809523809,
+      "fitness": 0.567202380952381,
+      "n_features": 15,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 17,
+      "cv_score": 0.6654761904761904,
+      "fitness": 0.6589761904761905,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 18,
+      "cv_score": 0.64375,
+      "fitness": 0.6392500000000001,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 19,
+      "cv_score": 0.5654761904761905,
+      "fitness": 0.5579761904761905,
+      "n_features": 15,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 20,
+      "cv_score": 0.5931547619047619,
+      "fitness": 0.583654761904762,
+      "n_features": 19,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 21,
+      "cv_score": 0.6529761904761905,
+      "fitness": 0.6464761904761905,
+      "n_features": 13,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 22,
+      "cv_score": 0.65625,
+      "fitness": 0.64925,
+      "n_features": 14,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 23,
+      "cv_score": 0.6357142857142858,
+      "fitness": 0.6312142857142858,
+      "n_features": 9,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 24,
+      "cv_score": 0.6294642857142857,
+      "fitness": 0.6249642857142857,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 25,
+      "cv_score": 0.6288690476190476,
+      "fitness": 0.6238690476190476,
+      "n_features": 10,
+      "model": "xgboost",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 26,
+      "cv_score": 0.6267857142857143,
+      "fitness": 0.6212857142857143,
+      "n_features": 11,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 27,
+      "cv_score": 0.6360119047619047,
+      "fitness": 0.6315119047619048,
+      "n_features": 9,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 28,
+      "cv_score": 0.6303571428571428,
+      "fitness": 0.6253571428571428,
+      "n_features": 10,
+      "model": "random_forest",
+      "best_so_far": 0.6676785714285716
+    },
+    {
+      "evaluation": 29,
+      "cv_score": 0.6791666666666666,
+      "fitness": 0.6711666666666666,
+      "n_features": 16,
+      "model": "random_forest",
+      "best_so_far": 0.6711666666666666
+    },
+    {
+      "evaluation": 30,
+      "cv_score": 0.6244047619047619,
+      "fitness": 0.618904761904762,
+      "n_features": 11,
+      "model": "random_forest",
+      "best_so_far": 0.6711666666666666
+    },
+    {
+      "evaluation": 31,
+      "cv_score": 0.6494047619047618,
+      "fitness": 0.6434047619047618,
+      "n_features": 12,
+      "model": "random_forest",
+      "best_so_far": 0.6711666666666666
+    },
+    {
+      "evaluation": 32,
+      "cv_score": 0.6395833333333334,
+      "fitness": 0.6345833333333334,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.6711666666666666
+    },
+    {
+      "evaluation": 33,
+      "cv_score": 0.6005952380952381,
+      "fitness": 0.5935952380952381,
+      "n_features": 14,
+      "model": "random_forest",
+      "best_so_far": 0.6711666666666666
+    },
+    {
+      "evaluation": 34,
+      "cv_score": 0.6723214285714286,
+      "fitness": 0.6648214285714287,
+      "n_features": 15,
+      "model": "xgboost",
+      "best_so_far": 0.6711666666666666
+    },
+    {
+      "evaluation": 35,
+      "cv_score": 0.6532738095238095,
+      "fitness": 0.6467738095238096,
+      "n_features": 13,
+      "model": "xgboost",
+      "best_so_far": 0.6711666666666666
+    },
+    {
+      "evaluation": 36,
+      "cv_score": 0.6693452380952382,
+      "fitness": 0.6618452380952382,
+      "n_features": 15,
+      "model": "random_forest",
+      "best_so_far": 0.6711666666666666
+    },
+    {
+      "evaluation": 37,
+      "cv_score": 0.6773809523809524,
+      "fitness": 0.6713809523809524,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6713809523809524
+    },
+    {
+      "evaluation": 38,
+      "cv_score": 0.6973214285714286,
+      "fitness": 0.6913214285714286,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6913214285714286
+    },
+    {
+      "evaluation": 39,
+      "cv_score": 0.6782738095238096,
+      "fitness": 0.6722738095238096,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6913214285714286
+    },
+    {
+      "evaluation": 40,
+      "cv_score": 0.6901785714285713,
+      "fitness": 0.6841785714285713,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6913214285714286
+    },
+    {
+      "evaluation": 41,
+      "cv_score": 0.6690476190476191,
+      "fitness": 0.6630476190476191,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6913214285714286
+    },
+    {
+      "evaluation": 42,
+      "cv_score": 0.6976190476190476,
+      "fitness": 0.6916190476190476,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 43,
+      "cv_score": 0.5434523809523809,
+      "fitness": 0.5374523809523809,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 44,
+      "cv_score": 0.6699404761904763,
+      "fitness": 0.6639404761904762,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 45,
+      "cv_score": 0.6764880952380953,
+      "fitness": 0.6704880952380953,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 46,
+      "cv_score": 0.6842261904761905,
+      "fitness": 0.6782261904761905,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 47,
+      "cv_score": 0.6776785714285716,
+      "fitness": 0.6716785714285716,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 48,
+      "cv_score": 0.675595238095238,
+      "fitness": 0.669595238095238,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 49,
+      "cv_score": 0.6639880952380952,
+      "fitness": 0.6579880952380952,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 50,
+      "cv_score": 0.6854166666666666,
+      "fitness": 0.6794166666666666,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 51,
+      "cv_score": 0.6916666666666668,
+      "fitness": 0.6856666666666668,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 52,
+      "cv_score": 0.6883928571428573,
+      "fitness": 0.6823928571428572,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 53,
+      "cv_score": 0.6973214285714285,
+      "fitness": 0.6913214285714285,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6916190476190476
+    },
+    {
+      "evaluation": 54,
+      "cv_score": 0.7035714285714285,
+      "fitness": 0.6975714285714285,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 55,
+      "cv_score": 0.6979166666666667,
+      "fitness": 0.6919166666666667,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 56,
+      "cv_score": 0.6910714285714284,
+      "fitness": 0.6850714285714284,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 57,
+      "cv_score": 0.6791666666666666,
+      "fitness": 0.6731666666666666,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 58,
+      "cv_score": 0.6770833333333333,
+      "fitness": 0.6710833333333333,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 59,
+      "cv_score": 0.674404761904762,
+      "fitness": 0.668404761904762,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 60,
+      "cv_score": 0.6755952380952381,
+      "fitness": 0.6695952380952381,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 61,
+      "cv_score": 0.6967261904761904,
+      "fitness": 0.6907261904761904,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 62,
+      "cv_score": 0.6964285714285714,
+      "fitness": 0.6904285714285714,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 63,
+      "cv_score": 0.6922619047619047,
+      "fitness": 0.6862619047619047,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 64,
+      "cv_score": 0.6988095238095238,
+      "fitness": 0.6928095238095238,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 65,
+      "cv_score": 0.6827380952380953,
+      "fitness": 0.6767380952380952,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 66,
+      "cv_score": 0.6821428571428572,
+      "fitness": 0.6761428571428572,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 67,
+      "cv_score": 0.6928571428571428,
+      "fitness": 0.6868571428571428,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 68,
+      "cv_score": 0.6848214285714286,
+      "fitness": 0.6788214285714286,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 69,
+      "cv_score": 0.5607142857142857,
+      "fitness": 0.5537142857142857,
+      "n_features": 14,
+      "model": "random_forest",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 70,
+      "cv_score": 0.6083333333333333,
+      "fitness": 0.6028333333333333,
+      "n_features": 11,
+      "model": "random_forest",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 71,
+      "cv_score": 0.6529761904761905,
+      "fitness": 0.6484761904761905,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 72,
+      "cv_score": 0.6130952380952381,
+      "fitness": 0.6070952380952381,
+      "n_features": 12,
+      "model": "xgboost",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 73,
+      "cv_score": 0.5663690476190476,
+      "fitness": 0.5613690476190476,
+      "n_features": 10,
+      "model": "xgboost",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 74,
+      "cv_score": 0.574702380952381,
+      "fitness": 0.5692023809523811,
+      "n_features": 11,
+      "model": "xgboost",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 75,
+      "cv_score": 0.6056547619047619,
+      "fitness": 0.6016547619047619,
+      "n_features": 8,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 76,
+      "cv_score": 0.5970238095238095,
+      "fitness": 0.5925238095238096,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 77,
+      "cv_score": 0.6000000000000001,
+      "fitness": 0.5965000000000001,
+      "n_features": 7,
+      "model": "random_forest",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 78,
+      "cv_score": 0.5565476190476192,
+      "fitness": 0.5525476190476192,
+      "n_features": 8,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 79,
+      "cv_score": 0.6577380952380952,
+      "fitness": 0.6527380952380952,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 80,
+      "cv_score": 0.6895833333333333,
+      "fitness": 0.6845833333333333,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 81,
+      "cv_score": 0.5696428571428571,
+      "fitness": 0.5641428571428572,
+      "n_features": 11,
+      "model": "random_forest",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 82,
+      "cv_score": 0.5035714285714286,
+      "fitness": 0.5000714285714286,
+      "n_features": 7,
+      "model": "random_forest",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 83,
+      "cv_score": 0.5916666666666667,
+      "fitness": 0.5881666666666667,
+      "n_features": 7,
+      "model": "random_forest",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 84,
+      "cv_score": 0.6047619047619047,
+      "fitness": 0.5997619047619047,
+      "n_features": 10,
+      "model": "random_forest",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 85,
+      "cv_score": 0.5833333333333333,
+      "fitness": 0.5768333333333333,
+      "n_features": 13,
+      "model": "random_forest",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 86,
+      "cv_score": 0.6806547619047618,
+      "fitness": 0.6761547619047619,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 87,
+      "cv_score": 0.5836309523809524,
+      "fitness": 0.5786309523809524,
+      "n_features": 10,
+      "model": "xgboost",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 88,
+      "cv_score": 0.6306547619047619,
+      "fitness": 0.6266547619047619,
+      "n_features": 8,
+      "model": "xgboost",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 89,
+      "cv_score": 0.6214285714285713,
+      "fitness": 0.6164285714285713,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 90,
+      "cv_score": 0.6517857142857142,
+      "fitness": 0.6447857142857142,
+      "n_features": 14,
+      "model": "xgboost",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 91,
+      "cv_score": 0.661904761904762,
+      "fitness": 0.657404761904762,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 92,
+      "cv_score": 0.625297619047619,
+      "fitness": 0.6207976190476191,
+      "n_features": 9,
+      "model": "random_forest",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 93,
+      "cv_score": 0.6735119047619047,
+      "fitness": 0.6685119047619047,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 94,
+      "cv_score": 0.6589285714285714,
+      "fitness": 0.6534285714285715,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 95,
+      "cv_score": 0.6782738095238094,
+      "fitness": 0.6727738095238095,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.6975714285714285
+    },
+    {
+      "evaluation": 96,
+      "cv_score": 0.713095238095238,
+      "fitness": 0.706595238095238,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 97,
+      "cv_score": 0.6738095238095239,
+      "fitness": 0.6678095238095239,
+      "n_features": 12,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 98,
+      "cv_score": 0.6282738095238095,
+      "fitness": 0.6237738095238096,
+      "n_features": 9,
+      "model": "random_forest",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 99,
+      "cv_score": 0.6705357142857143,
+      "fitness": 0.6640357142857144,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 100,
+      "cv_score": 0.6101190476190477,
+      "fitness": 0.6051190476190477,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 101,
+      "cv_score": 0.5404761904761906,
+      "fitness": 0.5344761904761905,
+      "n_features": 12,
+      "model": "random_forest",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 102,
+      "cv_score": 0.6592261904761905,
+      "fitness": 0.6542261904761905,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 103,
+      "cv_score": 0.5848214285714285,
+      "fitness": 0.5803214285714285,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 104,
+      "cv_score": 0.6690476190476191,
+      "fitness": 0.6635476190476192,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 105,
+      "cv_score": 0.6672619047619047,
+      "fitness": 0.6607619047619048,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 106,
+      "cv_score": 0.5020833333333333,
+      "fitness": 0.4955833333333333,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 107,
+      "cv_score": 0.6866071428571429,
+      "fitness": 0.6801071428571429,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 108,
+      "cv_score": 0.6770833333333333,
+      "fitness": 0.6705833333333333,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 109,
+      "cv_score": 0.694047619047619,
+      "fitness": 0.6875476190476191,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 110,
+      "cv_score": 0.6735119047619047,
+      "fitness": 0.6670119047619048,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 111,
+      "cv_score": 0.6916666666666667,
+      "fitness": 0.6851666666666667,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 112,
+      "cv_score": 0.6866071428571429,
+      "fitness": 0.6801071428571429,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 113,
+      "cv_score": 0.6967261904761906,
+      "fitness": 0.6902261904761906,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 114,
+      "cv_score": 0.6092261904761905,
+      "fitness": 0.6027261904761906,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 115,
+      "cv_score": 0.6964285714285714,
+      "fitness": 0.6899285714285714,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 116,
+      "cv_score": 0.6869047619047619,
+      "fitness": 0.680404761904762,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 117,
+      "cv_score": 0.6815476190476191,
+      "fitness": 0.6750476190476191,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 118,
+      "cv_score": 0.6779761904761905,
+      "fitness": 0.6714761904761906,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 119,
+      "cv_score": 0.6958333333333333,
+      "fitness": 0.6893333333333334,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 120,
+      "cv_score": 0.6854166666666666,
+      "fitness": 0.6789166666666666,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 121,
+      "cv_score": 0.6961309523809524,
+      "fitness": 0.6896309523809524,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 122,
+      "cv_score": 0.6874999999999999,
+      "fitness": 0.6809999999999999,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 123,
+      "cv_score": 0.7017857142857142,
+      "fitness": 0.6952857142857143,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 124,
+      "cv_score": 0.6913690476190476,
+      "fitness": 0.6848690476190477,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 125,
+      "cv_score": 0.7,
+      "fitness": 0.6935,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 126,
+      "cv_score": 0.700595238095238,
+      "fitness": 0.6940952380952381,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 127,
+      "cv_score": 0.6889880952380952,
+      "fitness": 0.6824880952380953,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 128,
+      "cv_score": 0.6877976190476189,
+      "fitness": 0.681297619047619,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 129,
+      "cv_score": 0.7023809523809523,
+      "fitness": 0.6958809523809524,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 130,
+      "cv_score": 0.6991071428571429,
+      "fitness": 0.692607142857143,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 131,
+      "cv_score": 0.7017857142857142,
+      "fitness": 0.6952857142857143,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 132,
+      "cv_score": 0.693154761904762,
+      "fitness": 0.686654761904762,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 133,
+      "cv_score": 0.6877976190476192,
+      "fitness": 0.6812976190476192,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 134,
+      "cv_score": 0.699404761904762,
+      "fitness": 0.692904761904762,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 135,
+      "cv_score": 0.6880952380952381,
+      "fitness": 0.6815952380952381,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 136,
+      "cv_score": 0.6157738095238097,
+      "fitness": 0.6112738095238097,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 137,
+      "cv_score": 0.5678571428571428,
+      "fitness": 0.5613571428571429,
+      "n_features": 13,
+      "model": "random_forest",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 138,
+      "cv_score": 0.5297619047619048,
+      "fitness": 0.5227619047619048,
+      "n_features": 14,
+      "model": "random_forest",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 139,
+      "cv_score": 0.5014880952380952,
+      "fitness": 0.49648809523809523,
+      "n_features": 10,
+      "model": "random_forest",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 140,
+      "cv_score": 0.5860119047619048,
+      "fitness": 0.5805119047619048,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 141,
+      "cv_score": 0.6011904761904762,
+      "fitness": 0.5941904761904762,
+      "n_features": 14,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 142,
+      "cv_score": 0.6773809523809524,
+      "fitness": 0.6738809523809525,
+      "n_features": 7,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 143,
+      "cv_score": 0.5860119047619048,
+      "fitness": 0.5820119047619048,
+      "n_features": 8,
+      "model": "random_forest",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 144,
+      "cv_score": 0.6455357142857142,
+      "fitness": 0.6400357142857143,
+      "n_features": 11,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 145,
+      "cv_score": 0.5026785714285714,
+      "fitness": 0.4981785714285714,
+      "n_features": 9,
+      "model": "random_forest",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 146,
+      "cv_score": 0.6842261904761904,
+      "fitness": 0.6787261904761904,
+      "n_features": 11,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 147,
+      "cv_score": 0.5958333333333333,
+      "fitness": 0.5903333333333334,
+      "n_features": 11,
+      "model": "random_forest",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 148,
+      "cv_score": 0.662797619047619,
+      "fitness": 0.6572976190476191,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 149,
+      "cv_score": 0.6494047619047618,
+      "fitness": 0.6444047619047618,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 150,
+      "cv_score": 0.6014880952380952,
+      "fitness": 0.5959880952380953,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 151,
+      "cv_score": 0.6494047619047618,
+      "fitness": 0.6459047619047619,
+      "n_features": 7,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 152,
+      "cv_score": 0.6616071428571428,
+      "fitness": 0.6566071428571428,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 153,
+      "cv_score": 0.5904761904761904,
+      "fitness": 0.5864761904761904,
+      "n_features": 8,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 154,
+      "cv_score": 0.674702380952381,
+      "fitness": 0.670702380952381,
+      "n_features": 8,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 155,
+      "cv_score": 0.6726190476190477,
+      "fitness": 0.6681190476190477,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 156,
+      "cv_score": 0.6535714285714285,
+      "fitness": 0.6490714285714285,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 157,
+      "cv_score": 0.7038690476190477,
+      "fitness": 0.6978690476190477,
+      "n_features": 12,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 158,
+      "cv_score": 0.63125,
+      "fitness": 0.62625,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 159,
+      "cv_score": 0.612797619047619,
+      "fitness": 0.607797619047619,
+      "n_features": 10,
+      "model": "random_forest",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 160,
+      "cv_score": 0.6842261904761905,
+      "fitness": 0.6787261904761905,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 161,
+      "cv_score": 0.6854166666666666,
+      "fitness": 0.6789166666666666,
+      "n_features": 13,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 162,
+      "cv_score": 0.6895833333333333,
+      "fitness": 0.6835833333333333,
+      "n_features": 12,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 163,
+      "cv_score": 0.6895833333333334,
+      "fitness": 0.6840833333333335,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 164,
+      "cv_score": 0.611904761904762,
+      "fitness": 0.607404761904762,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 165,
+      "cv_score": 0.6717261904761905,
+      "fitness": 0.6662261904761906,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 166,
+      "cv_score": 0.6711309523809523,
+      "fitness": 0.6656309523809524,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.706595238095238
+    },
+    {
+      "evaluation": 167,
+      "cv_score": 0.713095238095238,
+      "fitness": 0.707095238095238,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 168,
+      "cv_score": 0.675595238095238,
+      "fitness": 0.671595238095238,
+      "n_features": 8,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 169,
+      "cv_score": 0.6505952380952381,
+      "fitness": 0.6460952380952382,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 170,
+      "cv_score": 0.6666666666666666,
+      "fitness": 0.6621666666666667,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 171,
+      "cv_score": 0.6925595238095238,
+      "fitness": 0.6865595238095238,
+      "n_features": 12,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 172,
+      "cv_score": 0.5860119047619048,
+      "fitness": 0.5810119047619048,
+      "n_features": 10,
+      "model": "random_forest",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 173,
+      "cv_score": 0.6985119047619047,
+      "fitness": 0.6925119047619047,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 174,
+      "cv_score": 0.6779761904761905,
+      "fitness": 0.6719761904761905,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 175,
+      "cv_score": 0.6886904761904761,
+      "fitness": 0.6826904761904761,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 176,
+      "cv_score": 0.6696428571428572,
+      "fitness": 0.6636428571428572,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 177,
+      "cv_score": 0.6961309523809524,
+      "fitness": 0.6901309523809523,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 178,
+      "cv_score": 0.6416666666666667,
+      "fitness": 0.6356666666666667,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 179,
+      "cv_score": 0.6928571428571428,
+      "fitness": 0.6868571428571428,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 180,
+      "cv_score": 0.6901785714285713,
+      "fitness": 0.6841785714285713,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 181,
+      "cv_score": 0.6889880952380952,
+      "fitness": 0.6829880952380952,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 182,
+      "cv_score": 0.6833333333333333,
+      "fitness": 0.6773333333333333,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 183,
+      "cv_score": 0.6735119047619047,
+      "fitness": 0.6675119047619047,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 184,
+      "cv_score": 0.6869047619047619,
+      "fitness": 0.6809047619047619,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 185,
+      "cv_score": 0.687202380952381,
+      "fitness": 0.681202380952381,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 186,
+      "cv_score": 0.6157738095238094,
+      "fitness": 0.6097738095238094,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 187,
+      "cv_score": 0.6863095238095239,
+      "fitness": 0.6803095238095239,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 188,
+      "cv_score": 0.6883928571428571,
+      "fitness": 0.6823928571428571,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 189,
+      "cv_score": 0.6982142857142857,
+      "fitness": 0.6922142857142857,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 190,
+      "cv_score": 0.6964285714285714,
+      "fitness": 0.6904285714285714,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 191,
+      "cv_score": 0.7029761904761905,
+      "fitness": 0.6969761904761905,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 192,
+      "cv_score": 0.6943452380952382,
+      "fitness": 0.6883452380952382,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 193,
+      "cv_score": 0.6892857142857143,
+      "fitness": 0.6832857142857143,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 194,
+      "cv_score": 0.6875,
+      "fitness": 0.6815,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 195,
+      "cv_score": 0.6916666666666667,
+      "fitness": 0.6856666666666666,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 196,
+      "cv_score": 0.6967261904761906,
+      "fitness": 0.6907261904761905,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 197,
+      "cv_score": 0.6806547619047618,
+      "fitness": 0.6746547619047618,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 198,
+      "cv_score": 0.700595238095238,
+      "fitness": 0.694595238095238,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 199,
+      "cv_score": 0.6925595238095238,
+      "fitness": 0.6865595238095238,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 200,
+      "cv_score": 0.6988095238095238,
+      "fitness": 0.6928095238095238,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 201,
+      "cv_score": 0.6895833333333333,
+      "fitness": 0.6835833333333333,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 202,
+      "cv_score": 0.6869047619047619,
+      "fitness": 0.6809047619047619,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 203,
+      "cv_score": 0.6943452380952381,
+      "fitness": 0.6883452380952381,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 204,
+      "cv_score": 0.6604166666666667,
+      "fitness": 0.6529166666666667,
+      "n_features": 15,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 205,
+      "cv_score": 0.5407738095238096,
+      "fitness": 0.5352738095238097,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 206,
+      "cv_score": 0.6630952380952381,
+      "fitness": 0.6585952380952381,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 207,
+      "cv_score": 0.662797619047619,
+      "fitness": 0.6582976190476191,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 208,
+      "cv_score": 0.5830357142857143,
+      "fitness": 0.5780357142857143,
+      "n_features": 10,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 209,
+      "cv_score": 0.5458333333333334,
+      "fitness": 0.5428333333333334,
+      "n_features": 6,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 210,
+      "cv_score": 0.5494047619047618,
+      "fitness": 0.5454047619047618,
+      "n_features": 8,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 211,
+      "cv_score": 0.5151785714285715,
+      "fitness": 0.5111785714285715,
+      "n_features": 8,
+      "model": "random_forest",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 212,
+      "cv_score": 0.5282738095238095,
+      "fitness": 0.5242738095238095,
+      "n_features": 8,
+      "model": "random_forest",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 213,
+      "cv_score": 0.6523809523809524,
+      "fitness": 0.6488809523809524,
+      "n_features": 7,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 214,
+      "cv_score": 0.6360119047619048,
+      "fitness": 0.6315119047619049,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 215,
+      "cv_score": 0.5898809523809524,
+      "fitness": 0.5838809523809524,
+      "n_features": 12,
+      "model": "random_forest",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 216,
+      "cv_score": 0.6723214285714286,
+      "fitness": 0.6673214285714286,
+      "n_features": 10,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 217,
+      "cv_score": 0.66875,
+      "fitness": 0.66225,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 218,
+      "cv_score": 0.6452380952380953,
+      "fitness": 0.6407380952380953,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 219,
+      "cv_score": 0.681547619047619,
+      "fitness": 0.675047619047619,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 220,
+      "cv_score": 0.6473214285714286,
+      "fitness": 0.6413214285714286,
+      "n_features": 12,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 221,
+      "cv_score": 0.5925595238095238,
+      "fitness": 0.5875595238095238,
+      "n_features": 10,
+      "model": "random_forest",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 222,
+      "cv_score": 0.6586309523809524,
+      "fitness": 0.6526309523809524,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 223,
+      "cv_score": 0.644047619047619,
+      "fitness": 0.638047619047619,
+      "n_features": 12,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 224,
+      "cv_score": 0.6770833333333333,
+      "fitness": 0.6720833333333333,
+      "n_features": 10,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 225,
+      "cv_score": 0.6544642857142857,
+      "fitness": 0.6484642857142857,
+      "n_features": 12,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 226,
+      "cv_score": 0.6738095238095239,
+      "fitness": 0.6688095238095239,
+      "n_features": 10,
+      "model": "xgboost",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 227,
+      "cv_score": 0.6598214285714287,
+      "fitness": 0.6553214285714287,
+      "n_features": 9,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 228,
+      "cv_score": 0.6056547619047619,
+      "fitness": 0.5991547619047619,
+      "n_features": 13,
+      "model": "random_forest",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 229,
+      "cv_score": 0.6511904761904762,
+      "fitness": 0.6461904761904762,
+      "n_features": 10,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 230,
+      "cv_score": 0.6961309523809525,
+      "fitness": 0.6891309523809525,
+      "n_features": 14,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 231,
+      "cv_score": 0.674702380952381,
+      "fitness": 0.669202380952381,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707095238095238
+    },
+    {
+      "evaluation": 232,
+      "cv_score": 0.713095238095238,
+      "fitness": 0.707595238095238,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 233,
+      "cv_score": 0.6261904761904762,
+      "fitness": 0.6206904761904762,
+      "n_features": 11,
+      "model": "random_forest",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 234,
+      "cv_score": 0.7020833333333333,
+      "fitness": 0.6955833333333333,
+      "n_features": 13,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 235,
+      "cv_score": 0.6839285714285713,
+      "fitness": 0.6779285714285713,
+      "n_features": 12,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 236,
+      "cv_score": 0.6508928571428572,
+      "fitness": 0.6453928571428572,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 237,
+      "cv_score": 0.6446428571428571,
+      "fitness": 0.6401428571428571,
+      "n_features": 9,
+      "model": "xgboost",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 238,
+      "cv_score": 0.669345238095238,
+      "fitness": 0.6638452380952381,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 239,
+      "cv_score": 0.6720238095238096,
+      "fitness": 0.6665238095238096,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 240,
+      "cv_score": 0.5952380952380952,
+      "fitness": 0.5897380952380953,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 241,
+      "cv_score": 0.6630952380952382,
+      "fitness": 0.6575952380952382,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 242,
+      "cv_score": 0.6592261904761905,
+      "fitness": 0.6537261904761905,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 243,
+      "cv_score": 0.6449404761904761,
+      "fitness": 0.6394404761904762,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 244,
+      "cv_score": 0.5830357142857142,
+      "fitness": 0.5775357142857143,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 245,
+      "cv_score": 0.6866071428571429,
+      "fitness": 0.6811071428571429,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 246,
+      "cv_score": 0.6937500000000001,
+      "fitness": 0.6882500000000001,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 247,
+      "cv_score": 0.6875,
+      "fitness": 0.682,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 248,
+      "cv_score": 0.6848214285714286,
+      "fitness": 0.6793214285714286,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 249,
+      "cv_score": 0.6869047619047619,
+      "fitness": 0.681404761904762,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 250,
+      "cv_score": 0.6904761904761905,
+      "fitness": 0.6849761904761905,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 251,
+      "cv_score": 0.6898809523809523,
+      "fitness": 0.6843809523809523,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 252,
+      "cv_score": 0.682142857142857,
+      "fitness": 0.6766428571428571,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 253,
+      "cv_score": 0.6922619047619047,
+      "fitness": 0.6867619047619048,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 254,
+      "cv_score": 0.6928571428571428,
+      "fitness": 0.6873571428571429,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 255,
+      "cv_score": 0.6991071428571429,
+      "fitness": 0.693607142857143,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 256,
+      "cv_score": 0.6788690476190475,
+      "fitness": 0.6733690476190476,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 257,
+      "cv_score": 0.6976190476190476,
+      "fitness": 0.6921190476190476,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 258,
+      "cv_score": 0.7014880952380953,
+      "fitness": 0.6959880952380954,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 259,
+      "cv_score": 0.6860119047619048,
+      "fitness": 0.6805119047619048,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 260,
+      "cv_score": 0.6901785714285714,
+      "fitness": 0.6846785714285715,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 261,
+      "cv_score": 0.6928571428571428,
+      "fitness": 0.6873571428571429,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 262,
+      "cv_score": 0.7053571428571429,
+      "fitness": 0.699857142857143,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 263,
+      "cv_score": 0.6860119047619048,
+      "fitness": 0.6805119047619048,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 264,
+      "cv_score": 0.6877976190476189,
+      "fitness": 0.682297619047619,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 265,
+      "cv_score": 0.6922619047619047,
+      "fitness": 0.6867619047619048,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 266,
+      "cv_score": 0.6860119047619048,
+      "fitness": 0.6805119047619048,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 267,
+      "cv_score": 0.6761904761904761,
+      "fitness": 0.6706904761904762,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    },
+    {
+      "evaluation": 268,
+      "cv_score": 0.6883928571428571,
+      "fitness": 0.6828928571428572,
+      "n_features": 11,
+      "model": "lightgbm",
+      "best_so_far": 0.707595238095238
+    }
+  ]
+}

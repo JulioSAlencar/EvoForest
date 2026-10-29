@@ -1,0 +1,77 @@
+{
+  "dataset": {
+    "name": "climate-model-simulation-crashes",
+    "source": "openml",
+    "openml_id": 40994,
+    "n_samples": 540,
+    "n_features": 18,
+    "n_classes": 2,
+    "imbalance_ratio": 10.739
+  },
+  "model": "cash",
+  "optimizer": "default",
+  "optimizer_params": {},
+  "seed": 1,
+  "alpha": 0.01,
+  "cv_folds": 5,
+  "budget": {
+    "max_evaluations": 300,
+    "used": 1,
+    "remaining": 299,
+    "cache_hits": 0,
+    "cache_hit_rate": 0.0
+  },
+  "elapsed_seconds": 1.07,
+  "holdout": {
+    "metrics": {
+      "balanced_accuracy": 0.7171717171717171,
+      "f1_macro": 0.7708628005657708,
+      "precision_macro": 0.8757281553398059,
+      "recall_macro": 0.7171717171717171,
+      "roc_auc": 0.9584736251402918
+    },
+    "selected_model": "random_forest",
+    "best_params": {
+      "n_estimators": 175,
+      "max_depth": 16,
+      "min_samples_split": 21,
+      "min_samples_leaf": 10,
+      "max_features": 0.55,
+      "criterion": "entropy"
+    },
+    "selected_features": [
+      "vconst_corr",
+      "vconst_2",
+      "vconst_3",
+      "vconst_4",
+      "vconst_5",
+      "vconst_7",
+      "ah_corr",
+      "ah_bolus",
+      "slm_corr",
+      "efficiency_factor",
+      "tidal_mix_max",
+      "vertical_decay_scale",
+      "convect_corr",
+      "bckgrnd_vdc1",
+      "bckgrnd_vdc_ban",
+      "bckgrnd_vdc_eq",
+      "bckgrnd_vdc_psim",
+      "Prandtl"
+    ],
+    "n_features_selected": 18,
+    "n_features_total": 18,
+    "cv_fitness": 0.5953571428571429
+  },
+  "optimizer_extra": {},
+  "history": [
+    {
+      "evaluation": 1,
+      "cv_score": 0.6053571428571429,
+      "fitness": 0.5953571428571429,
+      "n_features": 18,
+      "model": "random_forest",
+      "best_so_far": 0.5953571428571429
+    }
+  ]
+}
