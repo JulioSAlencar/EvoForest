@@ -1,0 +1,34 @@
+# Ambiente e artefatos de execução
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Configuração local do assistente de código
+.claude/
+CLAUDE.md
+
+# Saída gerada pelo analyze_results.py. Reproduzível a qualquer momento a
+# partir de results/, então não precisa ir para o Git.
+/analysis/
+
+# Log do lote. O dado que importa está nos JSON, não no log.
+results/*.log
+paper/results/*.log
+
+# Bases baixadas manualmente. O ARFF de credit-card-fraud tem 150,8 MB e nao
+# entra no Git: o repositorio guarda o ID do OpenML e o md5, que e o que torna
+# a base reproduzivel. Instrucoes de obtencao em datasets/README.md.
+datasets/**/*.arff
+datasets/**/*.csv
+datasets/**/*.arff.gz
+
+# Execucoes de apoio (validacao/), com orcamentos reduzidos: NAO sao resultado
+# do TCC. A excecao e validacao/calibracao/, que fica versionada por ser a
+# evidencia bruta da escolha da parametrizacao do GA+PSO (secao II.7), que a
+# banca pode questionar.
+paper/validacao/timing/
+paper/validacao/piloto/
+paper/validacao/piloto_10bases/
+paper/validacao/piloto_final/
