@@ -29,8 +29,8 @@ CORE = ["default", "grid_search", "random_search", "sequential_fs_hpo",
         "random_search_joint", "ga_pso"]
 TPE = ["tpe", "tpe_joint"]
 LABEL = {"default": "Default", "grid_search": "Grid", "random_search": "RS",
-         "sequential_fs_hpo": "Seq.", "random_search_joint": "\\rsj",
-         "ga_pso": "GA-PSO", "tpe": "TPE", "tpe_joint": "TPE-J"}
+         "sequential_fs_hpo": "Seq.", "random_search_joint": "\\rsj{}",
+         "ga_pso": "GA-PSO", "tpe": "TPE", "tpe_joint": "\\tpej{}"}
 DATASETS = ["adult", "blood-transfusion-service-center", "breast_cancer",
             "climate-model-simulation-crashes", "credit-card-fraud", "credit-g",
             "kc1", "phoneme", "qsar-biodeg", "spambase"]
@@ -47,11 +47,11 @@ NEMENYI_Q05 = {2: 1.960, 3: 2.343, 4: 2.569, 5: 2.728, 6: 2.850, 7: 2.949,
 # searched jointly with algorithm and hyperparameters; adaptive = search uses
 # past evaluations.
 CONTRASTS = [
-    ("random_search_joint", "random_search", "joint", "non-adaptive (random)"),
-    ("tpe_joint", "tpe", "joint", "adaptive (TPE)"),
+    ("random_search_joint", "random_search", "joint", "random"),
+    ("tpe_joint", "tpe", "joint", "TPE"),
     ("tpe", "random_search", "adaptive", "non-joint"),
-    ("tpe_joint", "random_search_joint", "adaptive", "joint (TPE)"),
-    ("ga_pso", "random_search_joint", "adaptive", "joint (GA-PSO)"),
+    ("tpe_joint", "random_search_joint", "adaptive", "joint, TPE"),
+    ("ga_pso", "random_search_joint", "adaptive", "joint, GA-PSO"),
     ("ga_pso", "tpe_joint", "engine", "joint, adaptive"),
 ]
 
@@ -191,7 +191,7 @@ def main(results_dir: str, out_dir: str) -> None:
 
     # factor contrasts, Holm within each measure over the available contrasts
     summary["contrasts"] = {}
-    for name in ("fitness", "cv_ba", "test_ba"):
+    for name in ("fitness", "cv_ba", "test_ba", "optimism"):
         X = matrix(runs, complete, name)
         rows = []
         for a, b, factor, held in CONTRASTS:
@@ -216,9 +216,14 @@ def main(results_dir: str, out_dir: str) -> None:
                   "time_median_s": float(np.median([r["time"] for r in allr])),
                   "used_mean": float(np.mean([r["used"] for r in allr])),
                   "frac_features": float(np.mean([r["frac_features"] for r in allr])),
+                  "used_min": int(min(r["used"] for r in allr)),
+                  "used_max": int(max(r["used"] for r in allr)),
+                  "cache_hits_mean": float(np.mean([r["cache_hits"] for r in allr])),
                   "final_models": {k: sum(r["model"] == k for r in allr)
                                    for k in ("random_forest", "xgboost", "lightgbm")}}
     summary["per_method"] = opt
+    cvm, tem = matrix(runs, complete, "cv_ba"), matrix(runs, complete, "test_ba")
+    summary["optimism_median_ds"] = dict(zip(complete, map(float, np.median(cvm - tem, axis=0))))
 
     # complementary metrics and seed SDs (per dataset)
     for key in ("auc", "f1", "precision"):
@@ -230,6 +235,7 @@ def main(results_dir: str, out_dir: str) -> None:
                                 for ds, row in zip(DATASETS, sd)}
 
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
+    write_latex(summary, out)
     print("methods:", ", ".join(complete))
     for name in measures:
         s = summary[name]
@@ -243,6 +249,105 @@ def main(results_dir: str, out_dir: str) -> None:
     for m, v in opt.items():
         print(f"  {LABEL[m]:8s} optimism {v['mean']:+.3f} (sd {v['sd']:.3f}, med {v['median']:+.3f},"
               f" 8ds {v['mean_8']:+.3f})  time {v['time_total_h']:.2f} h")
+
+
+def _rows(table, methods, nd=4, best="max"):
+    lines = []
+    for ds in DATASETS:
+        vals = [table[ds][m] for m in methods]
+        target = max(vals) if best == "max" else (min(vals) if best == "min" else None)
+        cells = []
+        for v in vals:
+            txt = fmt(v, nd)
+            if target is not None and abs(v - target) < 5e-5:
+                txt = "\\textbf{%s}" % txt
+            cells.append(txt)
+        lines.append(DLABEL[ds] + " & " + " & ".join(cells) + "\\\\")
+    return lines
+
+
+def _rank_row(avg, methods):
+    b = min(avg[m] for m in methods)
+    return "Avg.\\ rank & " + " & ".join(
+        ("\\textbf{%.2f}" if abs(avg[m] - b) < 1e-9 else "%.2f") % avg[m] for m in methods) + "\\\\"
+
+
+def _signed(x, nd=4):
+    return ("$+$" if x >= 0 else "$-$") + f"{abs(x):.{nd}f}"
+
+
+def _cd_tikz(avg, cliques, cd, methods):
+    """TikZ body of a Demsar critical-difference diagram (ranks 1..L)."""
+    L = len(methods)
+    x0, w = 1.95, 4.5
+    X = lambda r: x0 + w * (r - 1) / (L - 1)  # noqa: E731
+    out = [f"\\draw[thick] ({X(1):.3f},0) -- ({X(L):.3f},0);"]
+    for r in range(1, L + 1):
+        out.append(f"\\draw ({X(r):.3f},0) -- ++(0,0.12) node[above,font=\\scriptsize]{{{r}}};")
+    out.append(f"\\draw[very thick,|-|] ({X(1):.3f},0.85) -- ({X(1 + cd):.3f},0.85) "
+               f"node[midway,above,font=\\scriptsize]{{CD = {cd:.2f}}};")
+    order = sorted(methods, key=lambda m: avg[m])
+    half = (L + 1) // 2
+    left, right = order[:half], order[half:][::-1]
+    for k, m in enumerate(left, 1):
+        out.append(f"\\draw[gray] ({X(avg[m]):.3f},0) |- ({x0 - 0.2:.2f},{-0.55 - 0.36 * k:.3f}) "
+                   f"node[left,font=\\scriptsize,text=black]{{{LABEL[m]} ({avg[m]:.2f})}};")
+    for k, m in enumerate(right, 1):
+        out.append(f"\\draw[gray] ({X(avg[m]):.3f},0) |- ({x0 + w + 0.2:.2f},{-0.55 - 0.36 * k:.3f}) "
+                   f"node[right,font=\\scriptsize,text=black]{{{LABEL[m]} ({avg[m]:.2f})}};")
+    for lvl, (a, b) in enumerate(cliques):
+        out.append(f"\\draw[line width=1.5pt] ({X(avg[a]) - 0.04:.3f},{-0.13 - 0.12 * lvl:.3f}) -- "
+                   f"({X(avg[b]) + 0.04:.3f},{-0.13 - 0.12 * lvl:.3f});")
+    return "\n".join(out)
+
+
+def write_latex(summary, out):
+    methods = summary["methods"]
+    head = "Dataset & " + " & ".join(LABEL[m] for m in methods) + "\\\\"
+    (out / "tab_head.tex").write_text(head)
+    (out / "tab_colspec.tex").write_text("@{}l" + "r" * len(methods) + "@{}")
+    for key, best in (("fitness", "max"), ("test_ba", "max")):
+        s = summary[key]
+        lines = _rows(s["per_dataset"], methods, best=best)
+        lines += ["\\midrule", _rank_row(s["avg_rank"], methods)]
+        (out / f"tab_{key}.tex").write_text("\n".join(lines))
+    for key in ("sd_fitness", "sd_test_ba", "f1", "precision", "auc"):
+        best = "max" if key in ("f1", "precision", "auc") else None
+        (out / f"tab_{key}.tex").write_text("\n".join(_rows(summary[key], methods, best=best)))
+    for key in ("fitness", "test_ba", "time"):
+        s = summary[key]
+        (out / f"cd_{key}.tex").write_text(
+            _cd_tikz(s["avg_rank"], s["nemenyi_cliques"], s["nemenyi_cd"], methods))
+    pm = summary["per_method"]
+    rows = []
+    for m in methods:
+        v = pm[m]
+        rows.append(f"{LABEL[m]} & {_signed(v['mean'], 3)} & {v['sd']:.3f} & "
+                    f"{_signed(summary['optimism_median_ds'][m], 3)} & {_signed(v['mean_8'], 3)}\\\\")
+    (out / "tab_optimism.tex").write_text("\n".join(rows))
+    rows = []
+    for m in methods:
+        v = pm[m]
+        rows.append(f"{LABEL[m]} & {v['time_total_h']:.2f} & {v['time_median_s']:.0f} & "
+                    f"{summary['time']['avg_rank'][m]:.2f}\\\\")
+    (out / "tab_time.tex").write_text("\n".join(rows))
+    rows = []
+    for m in methods:
+        v = pm[m]
+        used = f"{v['used_mean']:.1f}" if v["used_min"] != v["used_max"] else f"{v['used_mean']:.0f}"
+        rows.append(f"{LABEL[m]} & {used} & {v['used_min']} & {v['used_max']} & {v['cache_hits_mean']:.1f}\\\\")
+    (out / "tab_budget.tex").write_text("\n".join(rows))
+    rows = []
+    names = {"joint": "joint", "adaptive": "adaptive", "engine": "engine"}
+    for i, base in enumerate(summary["contrasts"]["fitness"]):
+        cells = []
+        for meas in ("fitness", "cv_ba", "test_ba", "optimism"):
+            r = summary["contrasts"][meas][i]
+            star = "$^{*}$" if r["holm_significant"] else ""
+            cells.append(f"{r['wins']}--{r['losses']}, {r['p']:.3f}{star}, {_signed(r['mean_diff'])}")
+        rows.append(f"{LABEL[base['a']]} vs.\\ {LABEL[base['b']]} & {names[base['factor']]} "
+                    f"({base['held_fixed']}) & " + " & ".join(cells) + "\\\\")
+    (out / "tab_contrasts.tex").write_text("\n".join(rows))
 
 
 if __name__ == "__main__":
