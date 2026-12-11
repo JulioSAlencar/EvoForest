@@ -14,6 +14,7 @@ para a flag.
 from .base import Optimizer, Result
 from .baselines import DefaultBaseline, GridSearch, RandomSearch, SequentialFSHPO
 from .hybrid import AlternatingGAPSO
+from .tpe import TPESearch
 
 REGISTRY = {
     "default": DefaultBaseline,
@@ -21,6 +22,9 @@ REGISTRY = {
     "random_search": RandomSearch,
     "sequential_fs_hpo": SequentialFSHPO,
     "ga_pso": AlternatingGAPSO,
+    # "tpe_joint" is TPESearch with optimize_features=True (same pattern as
+    # random_search_joint).
+    "tpe": TPESearch,
 }
 
 __all__ = [
@@ -31,5 +35,6 @@ __all__ = [
     "RandomSearch",
     "SequentialFSHPO",
     "AlternatingGAPSO",
+    "TPESearch",
     "REGISTRY",
 ]

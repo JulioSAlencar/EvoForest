@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import os
 import subprocess
 import sys
 import time
@@ -39,6 +40,19 @@ ALL_OPTIMIZERS = [
     "sequential_fs_hpo",
     "ga_pso",
 ]
+# Model-based reference added for the journal version (not in the original
+# 180-run experiment): run explicitly with --optimizers tpe,tpe_joint
+EXTRA_OPTIMIZERS = ["tpe", "tpe_joint"]
+# Otimizadores que dependem do Optuna (dependencia opcional).
+OPTUNA_OPTIMIZERS = {"tpe", "tpe_joint"}
+
+# Raiz de importacao da copia do pacote que esta rodando AGORA (o diretorio
+# que contem `evoforest/`). Os subprocessos sao obrigados a importar desta
+# mesma raiz: sem isso, `sys.executable -m evoforest` resolve o pacote pelo
+# site-packages do interpretador, que pode apontar para outra copia do projeto
+# (p.ex. uma instalacao editavel no user-site de outro checkout).
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]
+PACKAGE_DIR = PACKAGE_ROOT / "evoforest"
 
 
 def add_parser(subparsers) -> argparse.ArgumentParser:
@@ -78,6 +92,81 @@ def result_path(results_dir: Path, dataset: str, model: str,
     return results_dir / f"{dataset}__{model}__{optimizer}__seed{seed}.json"
 
 
+def child_env() -> dict[str, str]:
+    """Ambiente dos subprocessos: o do pai, com PACKAGE_ROOT a frente do
+    PYTHONPATH, para que o filho importe exatamente a mesma copia do pacote."""
+    env = dict(os.environ)
+    atual = env.get("PYTHONPATH", "")
+    partes = [str(PACKAGE_ROOT)] + [p for p in atual.split(os.pathsep)
+                                    if p and p != str(PACKAGE_ROOT)]
+    env["PYTHONPATH"] = os.pathsep.join(partes)
+    return env
+
+
+_PROBE = (
+    "import json, sys, evoforest\n"
+    "info = {'executable': sys.executable, 'evoforest': evoforest.__file__}\n"
+    "try:\n"
+    "    import optuna\n"
+    "    info['optuna'] = optuna.__version__\n"
+    "except ImportError as exc:\n"
+    "    info['optuna'] = None\n"
+    "    info['optuna_error'] = repr(exc)\n"
+    "print(json.dumps(info))\n"
+)
+
+
+def preflight(optimizers: list[str]) -> list[str]:
+    """Sobe UM subprocesso exatamente como run_one faz e confere que ele usa o
+    mesmo interpretador e a mesma copia do evoforest do processo pai, e que o
+    Optuna importa quando ha tpe/tpe_joint no lote. Retorna a lista de
+    problemas (vazia = ok). Custa ~1 s e evita um lote inteiro de 'erro'."""
+    proc = subprocess.run([sys.executable, "-c", _PROBE],
+                          capture_output=True, text=True, env=child_env())
+    if proc.returncode != 0:
+        return [f"o subprocesso de verificacao falhou:\n{proc.stderr[-1200:]}"]
+    try:
+        info = json.loads(proc.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return [f"saida inesperada do subprocesso de verificacao: {proc.stdout!r}"]
+
+    problemas = []
+    esperado = (PACKAGE_DIR / "__init__.py").resolve()
+    carregado = Path(info["evoforest"]).resolve()
+    if carregado != esperado:
+        problemas.append(
+            f"o subprocesso importou o evoforest de {carregado.parent},\n"
+            f"  mas o processo principal roda {esperado.parent}"
+        )
+    if OPTUNA_OPTIMIZERS & set(optimizers) and not info.get("optuna"):
+        problemas.append(
+            f"tpe/tpe_joint exigem o Optuna, que nao importa em "
+            f"{info['executable']} ({info.get('optuna_error')}).\n"
+            f"  Instale com: {sys.executable} -m pip install optuna"
+        )
+    return problemas
+
+
+def foreign_checkout_warning(cwd: Path | None = None) -> str | None:
+    """Se o diretorio atual e um checkout do EvoForest diferente da copia que
+    esta rodando, quase sempre o comando `evoforest` resolveu para o
+    executavel errado (p.ex. ~/.local/bin, ou cache de comandos do shell)."""
+    cwd = Path.cwd() if cwd is None else cwd
+    local = cwd / "src" / "evoforest" / "__init__.py"
+    if not local.is_file():
+        return None
+    if local.resolve() == (PACKAGE_DIR / "__init__.py").resolve():
+        return None
+    return (
+        f"ATENCAO: o diretorio atual contem {local.parent},\n"
+        f"  mas o evoforest em execucao e {PACKAGE_DIR}\n"
+        f"  (interpretador {sys.executable}).\n"
+        f"  Provavel causa: o shell executou outro `evoforest` (rode `hash -r`)\n"
+        f"  ou o ambiente virtual nao esta ativo. Para usar a copia local:\n"
+        f"  .venv/bin/python -m evoforest benchmark ..."
+    )
+
+
 def run_one(dataset: str, openml_id: int | None, model: str, optimizer: str,
             seed: int, budget: int, results_dir: Path,
             max_samples: int | None,
@@ -92,7 +181,8 @@ def run_one(dataset: str, openml_id: int | None, model: str, optimizer: str,
         "--dataset", dataset,
         "--model", model,
         "--optimizer",
-        "random_search" if optimizer == "random_search_joint" else optimizer,
+        {"random_search_joint": "random_search",
+         "tpe_joint": "tpe"}.get(optimizer, optimizer),
         "--budget", str(budget),
         "--seed", str(seed),
         "--results-dir", str(results_dir),
@@ -100,7 +190,7 @@ def run_one(dataset: str, openml_id: int | None, model: str, optimizer: str,
         # o lote gera o resumo uma vez so, no fim
         "--no-summary",
     ]
-    if optimizer == "random_search_joint":
+    if optimizer in ("random_search_joint", "tpe_joint"):
         cmd.append("--joint")
     if optimizer == "ga_pso" and ga_pso_params:
         cmd += ["--optimizer-params", json.dumps(ga_pso_params)]
@@ -110,7 +200,7 @@ def run_one(dataset: str, openml_id: int | None, model: str, optimizer: str,
         cmd += ["--max-samples", str(max_samples)]
 
     started = time.perf_counter()
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    proc = subprocess.run(cmd, capture_output=True, text=True, env=child_env())
     elapsed = time.perf_counter() - started
 
     if proc.returncode != 0:
@@ -150,7 +240,19 @@ def execute(args) -> int:
         ga_pso_params = recommend(args.budget).as_dict()
         origem = f"derivada do orcamento de {args.budget}"
 
+    aviso = foreign_checkout_warning()
+    if aviso:
+        print(aviso + "\n", file=sys.stderr)
+    problemas = preflight(optimizers)
+    if problemas:
+        print("ERRO: os subprocessos do lote nao usariam o mesmo ambiente do "
+              "processo principal:", file=sys.stderr)
+        for problema in problemas:
+            print(f"  - {problema}", file=sys.stderr)
+        return 2
+
     combos = list(itertools.product(datasets, optimizers, seeds))
+    print(f"python={sys.executable}\nevoforest={PACKAGE_DIR}")
     print(f"{len(combos)} execucoes | modelo={args.model} | "
           f"orcamento={args.budget}")
 

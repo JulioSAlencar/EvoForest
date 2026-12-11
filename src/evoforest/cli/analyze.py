@@ -42,7 +42,7 @@ NEMENYI_Q = {
 
 METHOD_ORDER = [
     "default", "grid_search", "random_search", "sequential_fs_hpo",
-    "random_search_joint", "ga_pso",
+    "random_search_joint", "tpe", "tpe_joint", "ga_pso",
 ]
 
 

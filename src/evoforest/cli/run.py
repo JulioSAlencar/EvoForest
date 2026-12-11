@@ -172,7 +172,7 @@ def execute(args) -> int:
     )
 
     kwargs = dict(params)
-    if args.optimizer == "random_search" and args.joint:
+    if args.optimizer in ("random_search", "tpe") and args.joint:
         kwargs["optimize_features"] = True
     optimizer = REGISTRY[args.optimizer](fitness, seed=args.seed, **kwargs)
 
